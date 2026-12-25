@@ -12,7 +12,7 @@ falsified for the build measured here.
 - Mac: M-series MacBook Pro, MBP built-in speakers (Default-Output),
   spatial-capable route (`maxSpatializableChannels = 16`)
 - TV.app pid 1757
-- File: `/Users/psp/Movies/TV/Media.localized/TV Shows/The Boys/Season 5/08 Blood and Bone.mp4`
+- File: `~/Movies/TV/Media.localized/TV Shows/<show>/test-episode.mp4`
 - SIP: `Debugging Restrictions: disabled`, `DTrace Restrictions: disabled`,
   rest enabled (Authenticated Root, Filesystem Protections, NVRAM,
   Boot-arg, BaseSystem Verification all on)
@@ -134,7 +134,7 @@ This conclusion would be overturned by any of:
 - An audible A/B test (P0a) where TV.app local sounds non-spatialized
   vs QuickTime+HLS+local with both on MBP speakers
 - A different file (e.g. a known 5.1 EAC-3 non-Atmos) where the same
-  pipeline correctly stays unspatialized while Blood and Bone shows
+  pipeline correctly stays unspatialized while the test episode shows
   spatialization=1
 
 The build delta that took us from "intersection=0" to "AllowsSpatialization=1"

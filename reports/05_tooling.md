@@ -20,7 +20,7 @@
 For local Atmos spatial playback on MBP speakers:
 
 ```
-dolby-tool hls-package-capture "/Users/me/Movies/Blood and Bone.mp4" .tmp/blood
+dolby-tool hls-package-capture "/Users/me/Movies/test-episode.mp4" .tmp/test-episode
 ```
 
 Plays in QuickTime via FigStreamPlayer with active Atmos / spatial mixer.

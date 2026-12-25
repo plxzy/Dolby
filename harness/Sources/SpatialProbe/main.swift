@@ -21,7 +21,7 @@ import AudioToolbox
 
 // ---------- argument parsing ----------
 var variant = "baseline"
-var path = "/Volumes/1TB/Apple TV/TV Shows/The Boys/Season 5/08 Blood and Bone.mp4"
+var path = "test-episode.mp4"
 var i = 1
 let argv = CommandLine.arguments
 while i < argv.count {

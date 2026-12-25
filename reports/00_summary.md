@@ -32,7 +32,7 @@ are the two needed disambiguations. See
 `06_next_steps_and_edge_cases.md`.
 
 - **SpatialProbe** (a ~100-line Swift AVPlayer harness) plays the same local
-  `Blood and Bone.mp4` TV.app fails on, on the same MBP M-series built-in
+  `test-episode.mp4` TV.app fails on, on the same MBP M-series built-in
   speakers, and the SpatializationManager logs `spatialization = 1` with
   runtime `ec+3` 16ch.
 - **QuickTime + local HLS** (file repackaged as HLS, served from a

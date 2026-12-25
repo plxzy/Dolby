@@ -14,9 +14,9 @@ does not emit that line.
 | Desert Lands online | TV.app | Apple TV+ HLS (Prehistoric Planet) | MBP speakers | FigStreamPlayer | `audio-atmos_vod-ap-aoc` / `qc+3 ch=16` | 0x7 | **true** | active | not-downloaded title; online path works |
 | HLS 3 | TV.app | Apple TV+ HLS | JBL wired | FigStreamPlayer | `mp4a.40.2` / `qaac ch=2` | n/a | false | non-spatial mixer | ABR fell to stereo |
 | HLS 4 | TV.app | Apple TV+ HLS | JBL Bluetooth | FigStreamPlayer | `mp4a.40.2` / `qaac ch=2` | n/a | false | non-spatial mixer | ABR fell to stereo |
-| Local 1/2/6 | TV.app | Local Blood and Bone.mp4 | MBP speakers | FigFilePlayer | EAC-3 / `ec+3 ch=16` | 0x5 (Multichannel stripped) | false | active (mixer spatializable) | The canonical TV.app-local failure |
-| Local 3 | TV.app | Local Blood and Bone.mp4 | JBL wired | FigFilePlayer | EAC-3 / `ec+3` then `ec-3 ch=6` | n/a | false | non-spatial mixer | Route not capable |
-| Local 4 | TV.app | Local Blood and Bone.mp4 | JBL Bluetooth | FigFilePlayer | EAC-3 / `ec-3 ch=6` | n/a | false | non-spatial mixer | Route not capable |
+| Local 1/2/6 | TV.app | Local test-episode.mp4 | MBP speakers | FigFilePlayer | EAC-3 / `ec+3 ch=16` | 0x5 (Multichannel stripped) | false | active (mixer spatializable) | The canonical TV.app-local failure |
+| Local 3 | TV.app | Local test-episode.mp4 | JBL wired | FigFilePlayer | EAC-3 / `ec+3` then `ec-3 ch=6` | n/a | false | non-spatial mixer | Route not capable |
+| Local 4 | TV.app | Local test-episode.mp4 | JBL Bluetooth | FigFilePlayer | EAC-3 / `ec-3 ch=6` | n/a | false | non-spatial mixer | Route not capable |
 | MP4 faststart | TV.app | Local remux | MBP speakers | FigFilePlayer | `dvh1` / `ec+3 ch=16` | 0x5 | false | active | Container variant did not change gate |
 | M4V remux | TV.app | Local remux | MBP speakers | FigFilePlayer | `dvh1` / `ec+3 ch=16` | 0x5 | false | active | Same |
 | MOV remux | TV.app | Local remux | MBP speakers | FigFilePlayer | `hev1` / `ec+3 ch=16` | 0x5 | false | active | Same; MOV exposed `hev1` instead of `dvh1` |
@@ -24,11 +24,11 @@ does not emit that line.
 | Ted Lasso offline | TV.app | Apple TV+ `.movpkg` (downloaded) | MBP speakers | FigStreamPlayer | `audio-stereo-128_download-ap-aoc` / `qaac ch=2` | n/a | false | transient `ec+3` 16ch evidence then stereo | No top-level main Atmos `Complete=YES` |
 | External `.movpkg` (built via AVAssetDownloadTask) | TV.app | Externally built HLS package | MBP speakers | none | none | n/a | n/a | none captured | TV.app ignored the package across Finder / `open` / `open -b` / auto-add folder |
 | `itls`/`itlss`/`itvls`/`itvlss` URL | TV.app | Local HLS server | MBP speakers | none | none | n/a | n/a | none captured | TV.app launched, player state = stopped |
-| QuickTime local file | QuickTime | Local Blood and Bone.mp4 | MBP speakers | FigFilePlayer | EAC-3 / `ec+3 ch=16` | (process-local) | n/a | active; AudioQueue spatialization enabled; AUSpatialMixerV2 algo=7 | Stronger lower-level signals than TV.app local |
+| QuickTime local file | QuickTime | Local test-episode.mp4 | MBP speakers | FigFilePlayer | EAC-3 / `ec+3 ch=16` | (process-local) | n/a | active; AudioQueue spatialization enabled; AUSpatialMixerV2 algo=7 | Stronger lower-level signals than TV.app local |
 | QuickTime + local HLS | QuickTime | Local file repackaged as HLS via `hls-package` | MBP speakers | **FigStreamPlayer** | HLS `ec-3` Atmos group / `ec+3 ch=16` | (process-local) | n/a | active; Atmos decoder; forced 7.1.4; AUSpatialMixerV2 `Atmos_7_1_4` | Strongest local Apple-native path |
 | Safari local HLS | Safari | Local HLS server | MBP speakers | none captured | none | n/a | n/a | none | Failed-page tabs; cold-load failure, not a spatialization result |
-| SpatialProbe Run A | SpatialProbe | Local Blood and Bone.mp4 | Wired headset | FigFilePlayer | EAC-3 / `ec-3 ch=6` | 0x3 (set) | n/a | mixer rejects 6ch ec-3; SpatialMgr says route not capable | Route layer failure |
-| **SpatialProbe Run B** | SpatialProbe | Local Blood and Bone.mp4 | **MBP speakers** | FigFilePlayer | EAC-3 / **`ec+3 ch=16`** | **0x3 (set)** | n/a | **spatialization = 1**; AudioQueue enabled; AUSpatialMixerV2; mixer spatializable | **Decisive: local Atmos can spatialize on macOS** |
+| SpatialProbe Run A | SpatialProbe | Local test-episode.mp4 | Wired headset | FigFilePlayer | EAC-3 / `ec-3 ch=6` | 0x3 (set) | n/a | mixer rejects 6ch ec-3; SpatialMgr says route not capable | Route layer failure |
+| **SpatialProbe Run B** | SpatialProbe | Local test-episode.mp4 | **MBP speakers** | FigFilePlayer | EAC-3 / **`ec+3 ch=16`** | **0x3 (set)** | n/a | **spatialization = 1**; AudioQueue enabled; AUSpatialMixerV2; mixer spatializable | **Decisive: local Atmos can spatialize on macOS** |
 
 ## Reading the table
 
@@ -48,7 +48,7 @@ does not emit that line.
 ## N2 defaults-probe re-baseline (2026-05-23)
 
 Eight TV.app local-file captures on MBP speakers, file
-`/Users/psp/Movies/TV/Media.localized/TV Shows/The Boys/Season 5/08 Blood and Bone.mp4`,
+`~/Movies/TV/Media.localized/TV Shows/<show>/test-episode.mp4`,
 35s each, captures in `captures/n2_defaults/`. Setup quits TV.app between
 runs, deletes prior defaults keys, writes the candidate, re-launches with
 the file.
