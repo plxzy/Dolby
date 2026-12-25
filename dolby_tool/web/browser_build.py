@@ -15,9 +15,9 @@ from pathlib import Path
 
 from ..common import ToolError
 
-MEDIAINFO_VERSION = "0.3.8"
+MEDIAINFO_VERSION = "0.3.9"
 MEDIAINFO_TARBALL_URL = f"https://registry.npmjs.org/mediainfo.js/-/mediainfo.js-{MEDIAINFO_VERSION}.tgz"
-MEDIAINFO_INTEGRITY = "sha512-34ruGC47ytdp5IE9lXx4Yj8XMxESbzqLxDGfnYXimnokxH+aavC/YqubakOKm0vwrC5ZisL55WMmud6R6TmjBw=="
+MEDIAINFO_INTEGRITY = "sha512-nmpBtH7i7y1XPlwusxlBGecuAVQioLIZCjvA3D2l9xqL1oCUzcbh/SKUZdoNTQ45wZjQbd6TBSSqyRBpmwnOag=="
 EMBED_PARENTS = ("https://psporidis.com", "https://www.psporidis.com")
 
 STATIC_DIR = Path(__file__).parent / "static"
