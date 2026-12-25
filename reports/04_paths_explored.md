@@ -1,7 +1,7 @@
 # Paths explored
 
 Grouped by category. Each path lists the goal, the result, and what it
-falsifies/confirms. Captures are in `/Users/me/Development/Dolby/captures/`.
+falsifies/confirms. Captures are in `captures/`.
 
 ## A. Apple-managed `.movpkg`
 
@@ -74,7 +74,8 @@ falsifies/confirms. Captures are in `/Users/me/Development/Dolby/captures/`.
 ## C. TV.app local-file variants
 
 ### C1. Container remuxes
-- MP4 faststart, M4V, MOV (180s lossless clips from the same `test-episode.mp4` source).
+- MP4 faststart, M4V, MOV (180s lossless clips from the same
+  `test-episode.mp4` source).
 - **Result:** all play as `local_file` / FigFilePlayer with `ec+3 ch=16`,
   active lower-level Atmos, `app_spatial_rendering_ever_true = false`.
   MP4/M4V kept `dvh1`; MOV exposed `hev1`.

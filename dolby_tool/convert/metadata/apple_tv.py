@@ -279,8 +279,8 @@ def fetch_season_artwork(show_id: str, season: int, store: Store) -> list[Artwor
 
     Returns 0..2 Artwork entries (portrait `coverArt` and/or 16x9). Empty when
     Apple hasn't published catalog art for that season yet — observed for
-    in-progress seasons where the show predates the season being added (e.g.
-    one airing season wasn't in the catalog mid-2026).
+    in-progress seasons where the show predates the season being added (one
+    airing season wasn't in the catalog mid-2026).
     """
     url = f"{_EPISODES}{show_id}/itunesSeasons?sf={store.store_code}&locale={store.locale}{_OPTIONS}"
     payload = _get(url)
