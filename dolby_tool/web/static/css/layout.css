@@ -302,6 +302,10 @@
 }
 
 /* The portfolio owns the surrounding navigation and spacing in embed mode. */
+[data-embed] {
+  scrollbar-gutter: auto; /* The host sizes the frame, so nothing scrolls here. */
+}
+
 [data-embed] .sidebar {
   display: none;
 }
