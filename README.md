@@ -184,7 +184,7 @@ depending on FFmpeg-version-specific defaults.
 
 `dolby-tool browser-build` writes a static site to `dist/browser`: Inspect and Compare
 in browser mode, an on-device analysis worker (`static/js/browser/`, tested with
-`node --test tests/js/`), vendored mediainfo.js (integrity-checked npm tarball,
+`node --test "tests/js/*.test.mjs"`), vendored mediainfo.js (integrity-checked npm tarball,
 cached in `~/.cache/dolby-tool/`) and a `_headers` file with the CSP and
 `frame-ancestors` for psporidis.com. It is served by the assets-only Cloudflare
 Worker in `wrangler.jsonc` at https://dolby.psporidis.com. Cloudflare Workers Builds
