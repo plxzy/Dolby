@@ -48,7 +48,7 @@ does not emit that line.
 ## N2 defaults-probe re-baseline (2026-05-23)
 
 Eight TV.app local-file captures on MBP speakers, file
-`/Users/me/Movies/TV/Media.localized/TV Shows/<show>/test-episode.mp4`,
+`~/Movies/TV/Media.localized/TV Shows/<show>/test-episode.mp4`,
 35s each, captures in `captures/n2_defaults/`. Setup quits TV.app between
 runs, deletes prior defaults keys, writes the candidate, re-launches with
 the file.
