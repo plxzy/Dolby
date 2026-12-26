@@ -1,4 +1,8 @@
+export const sampleSessions = new WeakMap();
+
 export function startSession(file, { onReport }) {
+  const sample = sampleSessions.get(file);
+  if (sample) return sample(file, onReport);
   const id = crypto.randomUUID();
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let last = { sessionId: id, file: { name: file.name, size: file.size, lastModified: file.lastModified }, state: 'running', terminal: null, activity: 'Reading container structure', metrics: { bytesRequested: 0, uniqueBytes: 0, repeatedBytes: 0, readCount: 0, activeMs: 0, limitBytes: 0, limitMs: 0 }, container: { format: null, formatLongName: null, durationS: null, overallBitRateBps: null }, tracks: [], findings: {}, coverage: { video: { samplesInspected: 0, samplesTotal: null, windows: [], videoBytesInspected: 0, videoBytesTotal: null } } };

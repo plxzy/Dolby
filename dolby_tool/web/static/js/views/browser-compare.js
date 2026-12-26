@@ -211,5 +211,5 @@ export function createBrowserCompare({ ui, components, getWeights }) {
     ui.output.querySelector('.table-wrap').scrollLeft = tableScroll;
   }
   renderFiles(); refresh();
-  return { refresh, pauseFromHost: () => { queue.pauseFromHost(); refresh(); }, resumeFromHost: () => { queue.resumeFromHost(); refresh(); } };
+  return { refresh, addFiles, pauseFromHost: () => { queue.pauseFromHost(); refresh(); }, resumeFromHost: () => { queue.resumeFromHost(); refresh(); } };
 }

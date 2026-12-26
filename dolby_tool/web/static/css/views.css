@@ -1397,3 +1397,40 @@
   & .compare-session-detail { gap: 2px; padding-bottom: 8px; }
   & .compare-local-note { font-size: var(--text-xs); }
 }
+
+/* Put the files beside the drop target. Keep them available in the toolbar
+   when inspecting a result or using Compare. */
+[data-embed] .embed-switch.with-examples ~ [data-view="inspect"] .dropzone-art {
+  translate: -58px 0;
+  margin-bottom: 16px;
+}
+@media (min-width: 440px) {
+  [data-embed] .embed-switch.with-examples ~ [data-view="inspect"] .dropzone-intro {
+    padding-right: 130px;
+  }
+  [data-embed] .embed-switch.with-examples ~ [data-view="inspect"] .dropzone-art {
+    translate: none;
+  }
+}
+.main:not(:has([data-view="inspect"]:not([hidden]) .inspect-drop[data-state="empty"])) {
+  & .embed-switch.with-examples {
+    position: sticky;
+    top: 16px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 5px;
+    background: var(--bg);
+    box-shadow: 0 -16px var(--bg);
+  }
+  & .embed-switch.with-examples a[target] {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  @media (max-width: 350px) {
+    & .embed-switch.with-examples .btn {
+      padding-inline: 4px;
+      font-size: 11px;
+    }
+  }
+}
