@@ -81,6 +81,7 @@ let requestId = 0;
 let ui;
 let browserView = null;
 
+export function receiveFiles(files) { browserView?.addFiles(files); }
 export function pauseFromHost() { browserView?.pauseFromHost(); }
 export function resumeFromHost() { browserView?.resumeFromHost(); }
 

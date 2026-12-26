@@ -147,7 +147,7 @@ function initBrowser() {
   bindFileDrop(form, { onFiles: receiveFiles });
 }
 
-function receiveFiles(files) {
+export function receiveFiles(files) {
   if (files.length > 1) toast('Inspect reads one file at a time.', { tone: 'info' });
   if (files.length) inspectFile(files[0]);
 }
@@ -183,6 +183,11 @@ async function inspectFile(file) {
         if (id !== requestId) return;
         latestReport = report;
         bar.update(report);
+        if (report.demo && !report.terminal) return;
+        if (report.demo && report.terminal.reason === 'stopped') {
+          body.replaceChildren();
+          return;
+        }
         if (report.terminal || performance.now() - lastRender >= 250) {
           clearTimeout(renderTimer);
           render();
@@ -240,9 +245,11 @@ function sessionBar() {
       state.textContent = terminal ? 'Done' :
         report.state === 'paused-at-limit' ? 'Paused at limit' : report.state === 'paused' ? 'Paused' : 'Running';
       activity.textContent = report.activity;
+      if (report.demo) state.textContent = terminal ? 'Sample' : `Sample · ${report.file.name}`;
+      metrics.hidden = !!report.demo;
       const m = report.metrics;
-      const pct = report.file.size ? Math.min(100, m.uniqueBytes / report.file.size * 100) : 0;
-      metrics.textContent = `Read locally: ${(m.bytesRequested / 1048576).toFixed(1)} MiB · Unique: ${pct.toFixed(1)}% of file · ${Math.floor(m.activeMs / 1000)}s`;
+      const pct = m && report.file.size ? Math.min(100, m.uniqueBytes / report.file.size * 100) : 0;
+      if (m) metrics.textContent = `Read locally: ${(m.bytesRequested / 1048576).toFixed(1)} MiB · Unique: ${pct.toFixed(1)}% of file · ${Math.floor(m.activeMs / 1000)}s`;
       pause.textContent = report.state === 'paused' ? 'Resume' : 'Pause';
       pause.hidden = terminal || report.state === 'paused-at-limit';
       deeper.hidden = terminal || report.state !== 'paused-at-limit';
