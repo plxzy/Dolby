@@ -1328,3 +1328,72 @@
     display: none;
   }
 }
+
+/* Compact portfolio reports. The standalone inspector keeps its full dashboard. */
+[data-embed] {
+  & .main { padding-block: 16px; }
+  & .embed-switch { margin-bottom: 12px; }
+  & .view-output:not(:empty) { margin-top: 12px; }
+  & .view:has(.inspect-drop[data-state='result']) .view-header,
+  & [data-view='compare'] .view-heading,
+  & .session-actions:not(:has(button:not([hidden]))),
+  & .file-list:not(:has(.file-empty))::after { display: none; }
+
+  & .inspect-result, & .compare-results, & .compare-setup { gap: 10px; }
+  & .compare-setup { grid-template-columns: minmax(0, 1fr); }
+  & .spec-grid {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+  }
+  & .spec-grid > details { grid-column: auto; }
+  & .spec-grid details[open] { grid-column: 1 / -1; }
+  & .spec-grid summary { gap: 5px; padding-inline: 8px; font-size: var(--text-xs); }
+  & .drawer-label { white-space: nowrap; }
+  & .result-heading h2 { font-size: var(--text-lg); }
+  & .view:has(.file-empty) .view-header,
+  & .files-card:has(#compare-list[hidden]) .compare-local-note { display: none; }
+  & .files-card .card-header { gap: 8px; }
+  & #compare-count { margin-right: auto; }
+  & .rank-card { grid-template-columns: auto minmax(0, 1fr); padding: 12px; gap: 10px; }
+  & .rank-number { width: 28px; height: 28px; }
+  & .rank-head, & .rank-title { gap: 4px; }
+  & .rank-title h3 { font-size: var(--text-md); }
+  & .rank-score strong { font-size: var(--text-lg); }
+  & .compare-range-note { padding-inline: 0; }
+  & .weights { padding-inline: 12px; }
+  @media (max-width: 340px) {
+    & .weight { grid-template-columns: 8px minmax(0, 1fr) 60px 48px; gap: 6px; }
+  }
+  & .report-fold > .card { border: 0; box-shadow: none; }
+  & .drawer > summary { min-height: 42px; padding-inline: 12px; }
+  & .report-fold > summary { font-weight: var(--weight-medium); color: var(--text); }
+  & .weights-max { margin-left: auto; font-size: var(--text-xs); color: var(--text-2); }
+  & .weights-max + .drawer-chevron { margin-left: 0; }
+  & .weights-card .card-header { justify-content: flex-end; padding-block: 4px; }
+  & .session-bar { padding: 10px 12px; gap: 3px; margin-bottom: 12px; }
+  & .session-result .inspect-result { animation: none; }
+  & .verdicts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 6px; }
+  & .verdict { padding: 10px; gap: 3px; }
+  @media (min-width: 318px) and (max-width: 463px) {
+    & .verdict:last-child { grid-column: 1 / -1; }
+    & .spec-grid .card-meta { font-size: 10px; white-space: nowrap; }
+  }
+  @media (min-width: 690px) {
+    & .verdicts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    & .verdict-label { font-size: 10px; }
+    & .verdict { padding-inline: 8px; }
+    & .spec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  & .verdict-label { letter-spacing: 0; padding-right: 15px; gap: 4px; }
+  & .verdict-status { right: 6px; top: 8px; }
+  & .verdict-value { font-size: var(--text-md); }
+  & [data-view='compare'] .view-header { margin-bottom: 10px; }
+  & .files-card .card-header, & .files-actions, & .compare-range-note,
+  & .compare-local-note, & .file-empty .empty { padding: 10px 12px; }
+  & .files-card:has(.file-empty) :is(.card-header, .compare-local-note) { display: none; }
+  & .files-actions { margin-top: 0; }
+  & .files-actions .btn { width: 100%; }
+  & .compare-session-detail { gap: 2px; padding-bottom: 8px; }
+  & .compare-local-note { font-size: var(--text-xs); }
+}

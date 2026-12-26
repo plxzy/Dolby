@@ -2,7 +2,7 @@
 
 import { getJson, postJson } from '../api.js';
 import { badge, verdict } from '../components/badge.js';
-import { card, checklist, kvList } from '../components/card.js';
+import { card, checklist, kvList, replaceReport } from '../components/card.js';
 import { copyMenu } from '../components/copy.js';
 import { jsonDrawer } from '../components/drawer.js';
 import { blockedHere, bone, emptyState, markUnavailable, notice, toast, withCode } from '../components/feedback.js';
@@ -169,7 +169,8 @@ async function inspectFile(file) {
   const render = () => {
     renderTimer = null;
     if (id !== requestId || !latestReport) return;
-    replace(body, result(toSpec(latestReport)));
+    const update = EMBED ? replaceReport : replace;
+    update(body, result(toSpec(latestReport)));
     lastRender = performance.now();
   };
   let toSpec;

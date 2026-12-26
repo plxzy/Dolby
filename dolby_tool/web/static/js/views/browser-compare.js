@@ -1,6 +1,7 @@
 /** Browser Compare shares native setup/weights, but never uses the backend. */
 import { badge } from '../components/badge.js';
-import { card } from '../components/card.js';
+import { EMBED } from '../mode.js';
+import { card, foldCard, replaceReport } from '../components/card.js';
 import { drawer } from '../components/drawer.js';
 import { emptyState, notice } from '../components/feedback.js';
 import { icon } from '../components/icon.js';
@@ -26,6 +27,15 @@ export function createBrowserCompare({ ui, components, getWeights }) {
   } });
   const fileInput = el('input', { type: 'file', multiple: true, accept: 'video/*,.mkv,.mp4,.m4v,.mov,.ts,.m2ts,.webm', hidden: true, 'aria-label': 'Choose videos to compare' });
   ui.add.after(fileInput);
+  let filesToggle;
+  if (EMBED) {
+    filesToggle = el('button', { type: 'button', class: 'btn btn-sm', hidden: true,
+      'aria-controls': ui.list.id, onclick: () => showFiles(ui.list.hidden) });
+    ui.count.after(filesToggle);
+    const weights = document.querySelector('.weights-card');
+    foldCard(weights);
+    weights.parentElement.querySelector('summary .drawer-chevron').before(weights.querySelector('.weights-max'));
+  }
   document.getElementById('compare-folder-form').remove();
   document.querySelector('[data-view="compare"] .view-heading p').textContent = 'Compare local releases on this device. Nothing is uploaded.';
   document.getElementById('compare-drop').append(el('p', { class: 'compare-local-note' }, 'One file scans at a time to bound memory and CPU. A paused file holds the queue: continue deeper or stop it to move on.'));
@@ -41,7 +51,7 @@ export function createBrowserCompare({ ui, components, getWeights }) {
   ui.clear.addEventListener('click', () => {
     queue.clear(); started = false;
     clearTimeout(renderTimer); renderTimer = null;
-    replace(ui.output); renderFiles(); refresh();
+    renderFiles(); renderResults(); refresh();
   });
   window.addEventListener('pagehide', event => { if (!event.persisted) { queue.clear(); clearTimeout(renderTimer); } });
 
@@ -101,13 +111,26 @@ export function createBrowserCompare({ ui, components, getWeights }) {
     for (const item of queue.items) updateFile(item);
     if (started) renderResults();
   }
+  function showFiles(visible) {
+    ui.list.hidden = !visible;
+    filesToggle.textContent = visible ? 'Hide files' : 'Show files';
+    filesToggle.setAttribute('aria-expanded', String(visible));
+  }
+
   function renderResults() {
+    if (EMBED) {
+      const finished = started && queue.items.length >= 2 && queue.items.every(item => item.report?.terminal);
+      // Collapse only on completion, never on weight edits or when returning to the tab.
+      if (finished && filesToggle.hidden) showFiles(ui.list.contains(document.activeElement));
+      if (!finished) showFiles(true);
+      filesToggle.hidden = !finished;
+    }
     if (!started || !queue.items.length) { replace(ui.output); return; }
     if (queue.items.length < 2) {
       replace(ui.output, notice({ tone: 'info', title: 'Add another file', body: 'Compare needs two or more local files. The remaining scan keeps its evidence.' }));
       return;
     }
-    const previousDrawer = ui.output.querySelector('details');
+    const previousDrawer = ui.output.querySelector('.browser-compare-results > details:last-child');
     const drawerOpen = previousDrawer?.open;
     const drawerFocused = previousDrawer?.querySelector('summary') === document.activeElement;
     const tableScroll = ui.output.querySelector('.table-wrap')?.scrollLeft || 0;
@@ -171,19 +194,20 @@ export function createBrowserCompare({ ui, components, getWeights }) {
       ['Duration', specs.map(s => fmt.duration(s.container.duration_s))],
       ...components.map(c => [`${c.label} points`, scores.map(s => s ? rangeText(s.components[c.key]) : 'Not scored')]),
     ];
-    replace(ui.output, el('div', { class: 'compare-results browser-compare-results' },
+    const update = EMBED ? replaceReport : replace;
+    update(ui.output, el('div', { class: 'compare-results browser-compare-results' },
       unscored.map(i => notice({ tone: 'info', title: `No video track: ${queue.items[i].file.name}`, body: 'This file is not scored or ranked. Native Compare rejects files without a video stream; audio evidence is still shown below.' })),
       ranking.order.length ? el('section', { class: 'ranking-section', 'aria-labelledby': 'ranking-title' },
         el('header', { class: 'section-header' }, el('h2', { id: 'ranking-title' }, 'Ranking'), ranking.provisional && badge('Provisional', { tone: 'warn' })),
-        el('p', { class: 'compare-range-note' }, 'Scores are possible ranges, not estimates. Solid points are confirmed; stripes are unresolved. Overlapping ranges have no decided order. A best pick requires separated ranges, or fully resolved tied scores.'),
+        el('p', { class: 'compare-range-note' }, EMBED ? 'Solid points are confirmed. Stripes show unresolved points. Overlapping ranges are undecided.' : 'Scores are possible ranges, not estimates. Solid points are confirmed; stripes are unresolved. Overlapping ranges have no decided order. A best pick requires separated ranges, or fully resolved tied scores.'),
         scoreLegend(components), el('ol', { class: 'ranking' }, cards)) :
         emptyState({ iconName: 'video', title: 'No files with video to rank', body: 'Add a video file to compare release scores.' }),
       queue.items.flatMap(item => ['failed', 'file-unavailable'].includes(item.report?.terminal?.reason) ? [notice({ tone: 'danger', title: `Couldn’t finish ${item.file.name}`, body: item.report.terminal.message })] : []),
       card({ title: 'Side by side', iconName: 'compare', className: 'dimensions-card', body: dataTable({ caption: 'Evidence and component score ranges; a check marks best in a conclusive row', className: 'dimension-table', columns: [{ label: 'Dimension', value: row => row[0] }, ...displayOrder.map(i => ({ label: queue.items[i].file.name, value: row => row[2]?.includes(i) ? el('span', { class: 'compare-dimension-winner' }, icon('check', { size: 14 }), row[1][i], el('span', { class: 'visually-hidden' }, ' (best)')) : row[1][i] }))], rows: dimensionRows }) }),
       drawer({ label: 'Evidence details', iconName: 'inspect', meta: 'Why a score may remain a range', content: () => el('div', { class: 'compare-evidence' }, reports.map((r, i) => el('section', {}, el('h3', {}, queue.items[i].file.name), ...Object.entries(r.findings).map(([id, finding]) => el('p', {}, `${id}: ${evidenceText(finding)}. ${finding.summary || ''} ${(finding.limitations || []).join(' ')}`))))) })));
-    const nextDrawer = ui.output.querySelector('details');
-    if (drawerOpen) nextDrawer.open = true;
-    if (drawerFocused) nextDrawer.querySelector('summary').focus({ preventScroll: true });
+    const nextDrawer = ui.output.querySelector('.browser-compare-results > details:last-child');
+    if (!EMBED && drawerOpen) nextDrawer.open = true;
+    if (!EMBED && drawerFocused) nextDrawer.querySelector('summary').focus({ preventScroll: true });
     ui.output.querySelector('.table-wrap').scrollLeft = tableScroll;
   }
   renderFiles(); refresh();

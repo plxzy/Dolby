@@ -64,3 +64,35 @@ export function checklist(items) {
     }),
   );
 }
+
+// In the portfolio, keep the verdicts and ranks visible and use each card's
+// existing heading and track count as the disclosure label.
+export function foldCard(section) {
+  const header = section.querySelector('.card-header');
+  const title = header.querySelector('.card-title');
+  const summary = el('summary', {}, ...title.childNodes, header.querySelector('.card-meta'),
+    icon('chevronDown', { size: 16, className: 'drawer-chevron' }));
+  const fold = el('details', { class: 'drawer report-fold', dataset: { section: summary.textContent } }, summary);
+  section.replaceWith(fold);
+  title.remove();
+  if (!header.childElementCount) header.remove();
+  section.removeAttribute('aria-labelledby');
+  fold.append(section);
+}
+
+// Live analysis replaces results as evidence arrives. Keep open sections and
+// keyboard focus even when a newly discovered Dolby Vision card changes order.
+export function replaceReport(host, report) {
+  const previous = new Map([...host.querySelectorAll('details')].map(node => {
+    const summary = node.querySelector('summary');
+    return [node.dataset.section ?? summary.textContent, { open: node.open, focused: summary === document.activeElement }];
+  }));
+  report.querySelectorAll('.spec-grid > .card, .dimensions-card').forEach(foldCard);
+  host.replaceChildren(report);
+  for (const node of report.querySelectorAll('details')) {
+    const summary = node.querySelector('summary');
+    const state = previous.get(node.dataset.section ?? summary.textContent);
+    if (state?.open) node.open = true;
+    if (state?.focused) summary.focus({ preventScroll: true });
+  }
+}
