@@ -74,7 +74,8 @@ if (EMBED) {
   location.hash = '#/inspect';
   document.getElementById('main').prepend(el('nav', { class: 'embed-switch', 'aria-label': 'Browser tools' },
     el('a', { class: 'btn', href: '#/inspect', dataset: { nav: 'inspect' } }, 'Inspect'),
-    el('a', { class: 'btn', href: '#/compare', dataset: { nav: 'compare' } }, 'Compare')));
+    el('a', { class: 'btn', href: '#/compare', dataset: { nav: 'compare' } }, 'Compare'),
+    el('a', { class: 'btn', href: 'https://dolby.psporidis.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Open full website')));
 }
 initRouter({ fallback: 'inspect', appName: 'dolby·tool' });
 guardStrayDrops();

@@ -12,7 +12,7 @@ import { dataTable } from '../components/table.js';
 import { $, el, replace } from '../dom.js';
 import { bindDropzone, bindFileDrop } from '../dragdrop.js';
 import * as fmt from '../format.js';
-import { MODE } from '../mode.js';
+import { EMBED, MODE } from '../mode.js';
 import { hdrVerdict as hdrSummary } from '../hdr.js';
 
 // The compare score saturates at 80 Mbps (UHD Blu-ray territory), so the meter shares that scale.
@@ -83,7 +83,8 @@ function reset() {
   if (fileInput) fileInput.value = '';
   input.value = '';
   form.dataset.state = 'empty';
-  replace(output, intro());
+  if (EMBED) output.replaceChildren();
+  else replace(output, intro());
 }
 
 async function pickFile() {

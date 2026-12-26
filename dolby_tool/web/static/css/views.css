@@ -922,8 +922,24 @@
 
 .embed-switch {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-bottom: var(--space-5);
+}
+
+.embed-switch a[target] {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 390px) {
+  .embed-switch {
+    gap: 4px;
+  }
+
+  .embed-switch .btn {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
 }
 
 .embed-switch [aria-current='page'] {

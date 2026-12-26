@@ -6,16 +6,18 @@ import * as compare from './views/compare.js';
 export function initEmbed() {
   if (!PARENT_ORIGIN) return;
   const post = (message) => window.parent.postMessage({ source: 'dolby-inspector', v: 1, ...message }, PARENT_ORIGIN);
+  // Root scrollHeight includes the previous iframe height, preventing shrink on reset.
+  const app = document.querySelector('.app');
   let frame = 0;
   const reportHeight = () => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      post({ type: 'height', height: Math.ceil(document.documentElement.scrollHeight) });
+      post({ type: 'height', height: Math.ceil(app.getBoundingClientRect().height) });
     });
   };
   const observer = new ResizeObserver(reportHeight);
-  observer.observe(document.documentElement);
+  observer.observe(app);
   const onMessage = (event) => {
     const data = event.data;
     if (event.origin !== PARENT_ORIGIN || event.source !== window.parent ||
@@ -30,6 +32,6 @@ export function initEmbed() {
     cancelAnimationFrame(frame);
     window.removeEventListener('message', onMessage);
   }, { once: true });
-  post({ type: 'ready' });
+  post({ type: 'ready', hasWebsiteLink: true });
   reportHeight();
 }

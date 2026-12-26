@@ -311,6 +311,7 @@
 }
 
 [data-embed] .app {
+  min-height: 0;
   grid-template-columns: minmax(0, 1fr);
   background: none;
 }
