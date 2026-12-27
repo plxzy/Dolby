@@ -42,6 +42,11 @@ def test_build_writes_a_browser_mode_page_with_a_matching_script_hash(tmp_path, 
     assert f"'sha256-{digest}'" in csp
     assert "'wasm-unsafe-eval'" in csp
     assert "'unsafe-eval'" not in csp.replace("'wasm-unsafe-eval'", "")
+    # Cloudflare Web Analytics: its script is the only third-party origin allowed; the beacon
+    # posts to same-origin /cdn-cgi/rum, so connect-src stays 'self'.
+    assert "script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval' 'sha256-" in csp
+    assert "connect-src 'self';" in csp
+    assert csp.count("https://") == 1
 
     generations = list((out / "static").iterdir())
     assert len(generations) == 1

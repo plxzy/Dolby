@@ -184,7 +184,7 @@ def _csp(html: str) -> str:
     digest = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
     return (
         "default-src 'self'; "
-        f"script-src 'self' 'wasm-unsafe-eval' 'sha256-{digest}'; "
+        f"script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval' 'sha256-{digest}'; "
         "worker-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
         "object-src 'none'; base-uri 'none'; form-action 'none'"
     )
